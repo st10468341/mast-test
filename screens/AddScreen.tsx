@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Pressable } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../App';
-
+import { Picker } from '@react-native-picker/picker';
 type Props = NativeStackScreenProps<RootStackParamList, 'AddScreen'>;
+const [selectedCourse, setSelectedCourse] = useState('');
+const [price, setPrice] = useState('');
 
 export default function AddScreen({ navigation }: Props) {
     const [name, setName] = useState('');
@@ -20,6 +22,21 @@ export default function AddScreen({ navigation }: Props) {
             <Pressable style={styles.button} onPress={() => navigation.goBack()}>
                 <Text style={styles.buttonText}>Add</Text>
             </Pressable>
+            <Text>Course</Text>
+            <Picker selectedValue={selectedCourse} onValueChange={setSelectedCourse}>
+                <Picker.Item label="Starter" value="Starter" />
+                <Picker.Item label="Main" value="Main" />
+                <Picker.Item label="Dessert" value="Dessert" />
+            </Picker>
+
+            <Text>Price</Text>
+            <TextInput
+                style={styles.input}
+                placeholder="Enter price"
+                keyboardType="numeric"
+                value={price}
+                onChangeText={text => setPrice(text.replace(/[^0-9.]/g, ''))}
+            />
         </View>
     );
 }
